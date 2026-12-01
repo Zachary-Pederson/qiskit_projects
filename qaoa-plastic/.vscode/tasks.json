@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "tests", "type": "shell", "command": "pytest -q", "group": "test" },
+    {
+      "label": "select",
+      "type": "shell",
+      "command": "python scripts/02_run_selection.py --config configs/default.yaml"
+    },
+    {
+      "label": "evaluate",
+      "type": "shell",
+      "command": "python scripts/03_evaluate.py --run latest",
+      "dependsOn": "select"
+    }
+  ]
+}

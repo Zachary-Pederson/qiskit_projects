@@ -1,0 +1,27 @@
+seeds: [0, 1, 2, 3, 4]
+
+data:
+  parquet: data/interim/pixels.parquet
+  balanced_per_class: 5000     # per-class cap when estimating relevance/redundancy
+
+features: [bands, ndvi, ndwi, ndmi, fdi]   # 11 bands + 4 indices = 15 candidates (15 qubits)
+debris_class_id: 1             # MARIDA class ID for Marine Debris
+
+k: 5                           # number of features to select
+
+qubo:
+  alpha: 0.6                   # relevance vs redundancy weight
+  lam: 2.0                     # cardinality penalty; must exceed safe_lambda(k, alpha)
+
+qaoa:
+  reps: [1, 2, 3]              # depth sweep
+  maxiter: 300
+
+sa:
+  steps: 5000
+
+classifier:                    # mirrors the MARIDA paper's random forest settings
+  n_estimators: 125
+  max_depth: 20
+  class_weight: balanced
+  max_train: 300000            # cap on training pixels (all debris pixels are kept)

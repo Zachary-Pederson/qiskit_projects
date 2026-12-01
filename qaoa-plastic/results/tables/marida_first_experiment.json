@@ -1,0 +1,166 @@
+{
+  "seed": 0,
+  "qaoa_reps": 1,
+  "qaoa_maxiter": 300,
+  "qaoa_raw_features": [
+    "B1",
+    "B12",
+    "ndvi",
+    "ndmi",
+    "fdi"
+  ],
+  "qaoa_raw_energy": -0.6593114191146299,
+  "qaoa_repaired": false,
+  "qubo_build_seconds": 0.8456256249919534,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "data": {
+      "parquet": "data/interim/pixels.parquet",
+      "balanced_per_class": 5000
+    },
+    "features": [
+      "bands",
+      "ndvi",
+      "ndwi",
+      "ndmi",
+      "fdi"
+    ],
+    "debris_class_id": 1,
+    "k": 5,
+    "qubo": {
+      "alpha": 0.6,
+      "lam": 2.0
+    },
+    "qaoa": {
+      "reps": [
+        1,
+        2,
+        3
+      ],
+      "maxiter": 300
+    },
+    "sa": {
+      "steps": 5000
+    },
+    "classifier": {
+      "n_estimators": 125,
+      "max_depth": 20,
+      "class_weight": "balanced",
+      "max_train": 300000
+    }
+  },
+  "splits": {
+    "train": {
+      "scenes": 36,
+      "labeled_pixels": 429412,
+      "debris_pixels": 1943
+    },
+    "val": {
+      "scenes": 12,
+      "labeled_pixels": 213102,
+      "debris_pixels": 1075
+    },
+    "test": {
+      "scenes": 15,
+      "labeled_pixels": 194863,
+      "debris_pixels": 381
+    }
+  },
+  "python": "3.14.7",
+  "platform": "Darwin arm64",
+  "versions": {
+    "numpy": "2.3.2",
+    "pandas": "2.3.2",
+    "pyarrow": "23.0.1",
+    "qiskit": "2.4.1",
+    "rasterio": "1.5.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "results": [
+    {
+      "method": "all",
+      "features": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12",
+        "ndvi",
+        "ndwi",
+        "ndmi",
+        "fdi"
+      ],
+      "energy": null,
+      "energy_gap": null,
+      "selection_seconds": null,
+      "fit_predict_score_seconds": 5.404318166081794,
+      "debris_iou": 0.6183074265975821,
+      "debris_f1": 0.7641408751334045,
+      "macro_f1": 0.5458759441530101
+    },
+    {
+      "method": "random",
+      "features": [
+        "B4",
+        "B5",
+        "B7",
+        "B8",
+        "B11"
+      ],
+      "energy": 2.2450846003040112,
+      "energy_gap": 2.904396019418641,
+      "selection_seconds": 5.291705019772053e-05,
+      "fit_predict_score_seconds": 3.233596499892883,
+      "debris_iou": 0.4069319640564827,
+      "debris_f1": 0.5784671532846716,
+      "macro_f1": 0.4466465787686832
+    },
+    {
+      "method": "exact_qubo",
+      "features": [
+        "B1",
+        "B12",
+        "ndvi",
+        "ndmi",
+        "fdi"
+      ],
+      "energy": -0.6593114191146299,
+      "energy_gap": 0.0,
+      "selection_seconds": 0.00487841700669378,
+      "fit_predict_score_seconds": 4.609620291972533,
+      "debris_iou": 0.44992947813822287,
+      "debris_f1": 0.6206225680933852,
+      "macro_f1": 0.4438495777270308
+    },
+    {
+      "method": "qaoa",
+      "features": [
+        "B1",
+        "B12",
+        "ndvi",
+        "ndmi",
+        "fdi"
+      ],
+      "energy": -0.6593114191146299,
+      "energy_gap": 0.0,
+      "selection_seconds": 0.06179904204327613,
+      "fit_predict_score_seconds": 4.615985833923332,
+      "debris_iou": 0.44992947813822287,
+      "debris_f1": 0.6206225680933852,
+      "macro_f1": 0.4438495777270308
+    }
+  ]
+}

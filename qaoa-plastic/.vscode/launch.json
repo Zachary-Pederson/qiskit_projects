@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run selection (default.yaml)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/02_run_selection.py",
+      "args": ["--config", "configs/default.yaml"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}
